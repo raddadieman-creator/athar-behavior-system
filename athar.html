@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>أَثَر — نظام التوجيه الطلابي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#7C3AED;--pd:#4C1D95;--pm:#8B5CF6;--pl:#EDE9FE;--pp:#F5F3FF;--pb:#C4B5FD;
+  --gr:#059669;--grd:#064E3B;--grl:#D1FAE5;--grb:#A7F3D0;
+  --am:#F59E0B;--aml:#FEF3C7;
+  --bg:#FAF8FF;--white:#fff;--t1:#1F2937;--t2:#4B5563;--t3:#9CA3AF;--bd:#E5E7EB;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;direction:rtl;background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden}
+input,button,textarea{font-family:inherit}
+.sc{display:none;min-height:100vh}.sc.on{display:block}
+#sc-chat.on{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.o1{width:400px;height:400px;background:rgba(124,58,237,.12);top:-120px;right:-90px}
+.o2{width:280px;height:280px;background:rgba(167,139,250,.09);top:400px;left:-90px}
+.o3{width:220px;height:220px;background:rgba(196,181,253,.10);bottom:0;right:30px}
+.wrap{max-width:540px;margin:0 auto;padding:20px 16px 48px;position:relative;z-index:1}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes dot{0%,80%,100%{transform:scale(0);opacity:.4}40%{transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(.82);opacity:0}65%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(90px) rotate(400deg);opacity:0}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes progressPulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+.fu{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.22s}.d4{animation-delay:.30s}.d5{animation-delay:.38s}
+.hide{display:none!important}
+.fl{animation:float 3.5s ease-in-out infinite}
+.wg{animation:wiggle 2.2s ease-in-out infinite}
+.bn{animation:bounce 1.9s ease-in-out infinite}
+
+/* ══════════════════════
+   LANDING
+══════════════════════ */
+.hero{border-radius:24px;overflow:hidden;margin-bottom:20px;box-shadow:0 16px 52px rgba(124,58,237,.28)}
+.hero-bg{background:linear-gradient(140deg,#3B0764 0%,#6D28D9 45%,#A78BFA 100%);padding:28px 22px 22px;position:relative}
+.hero-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 22% 55%,rgba(255,255,255,.07) 1px,transparent 1px),radial-gradient(circle at 78% 25%,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px,50px 50px}
+.hero-logo{display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;z-index:1}
+.logo-ic{width:58px;height:58px;border-radius:17px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:28px;animation:float 3.5s ease-in-out infinite;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.hero-en{color:rgba(255,255,255,.6);font-size:10px;letter-spacing:2px;font-weight:500}
+.hero-h1{color:#fff;font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}
+.hero-desc{position:relative;z-index:1;color:rgba(255,255,255,.88);font-size:14px;line-height:1.8;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px}
+.hero-pills{background:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;border-top:2px solid var(--pb)}
+.pill{font-size:12px;font-weight:700;padding:5px 13px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.p-a{background:#EDE9FE;color:#4C1D95}
+.p-b{background:#D1FAE5;color:#064E3B}
+.p-c{background:#FEF3C7;color:#92400E}
+
+/* Name section */
+.name-card{background:#fff;border-radius:18px;border:1.5px solid var(--pb);padding:20px;margin-bottom:16px;box-shadow:0 4px 22px rgba(124,58,237,.09)}
+.name-hdr{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.name-ic{width:42px;height:42px;border-radius:12px;background:var(--pp);display:flex;align-items:center;justify-content:center;font-size:21px;animation:float 3s ease-in-out infinite}
+.name-ttl{font-size:15px;font-weight:800}
+.name-sub{font-size:12px;color:var(--t3)}
+.inp-wrap{display:flex;align-items:center;gap:10px;padding:13px 15px;border:2px solid var(--bd);border-radius:13px;background:#FAFAFA;transition:border .2s,box-shadow .2s}
+.inp-wrap:focus-within{border-color:var(--pm);box-shadow:0 0 0 4px rgba(124,58,237,.11)}
+.inp-wrap input{flex:1;border:none;background:transparent;font-size:15px;color:var(--t1);outline:none;direction:rtl}
+.inp-wrap input::placeholder{color:var(--t3)}
+.greet{margin-top:12px;padding:11px 14px;background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:1px solid var(--grb);border-radius:12px;display:flex;align-items:center;gap:10px;animation:fadeUp .35s ease}
+.greet-name{font-size:14px;font-weight:800;color:var(--grd)}
+.greet-sub{font-size:11px;color:var(--gr)}
+
+/* Info strip */
+.info-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.info-box{background:#fff;border:1px solid var(--pb);border-radius:13px;padding:12px 10px;text-align:center}
+.info-ic{font-size:22px;margin-bottom:4px}
+.info-val{font-size:15px;font-weight:800;color:var(--pd)}
+.info-lbl{font-size:10px;color:var(--t3);font-weight:500}
+
+.btn-go{width:100%;padding:16px;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;border:none;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 26px rgba(109,40,217,.40);transition:transform .15s,filter .15s;margin-bottom:20px}
+.btn-go:disabled{background:var(--bd);color:var(--t3);box-shadow:none;cursor:not-allowed}
+.btn-go:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.07)}
+
+.land-foot{text-align:center;padding-top:16px;border-top:1px solid var(--bd)}
+.lf-lbl{font-size:11px;color:var(--t3);margin-bottom:2px}
+.lf-role{font-size:11px;color:var(--t3);margin-bottom:3px}
+.lf-name{font-size:15px;font-weight:700;color:var(--t1)}
+
+/* ══════════════════════
+   CHAT
+══════════════════════ */
+.chat-hdr{background:linear-gradient(135deg,#6D28D9,#7C3AED);padding:13px 15px;display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:20;flex-shrink:0;box-shadow:0 4px 20px rgba(109,40,217,.30)}
+.hdr-ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hdr-info{flex:1}
+.hdr-ttl{font-size:14px;font-weight:800;color:#fff}
+.hdr-sub{font-size:10px;color:rgba(255,255,255,.70)}
+.hdr-progress-text{background:rgba(255,255,255,.16);border-radius:8px;padding:4px 11px;text-align:center;flex-shrink:0}
+.hdr-q-num{font-size:14px;font-weight:900;color:#fff}
+.hdr-q-lbl{font-size:9px;color:rgba(255,255,255,.65)}
+
+.prog-track{height:5px;background:rgba(255,255,255,.18);flex-shrink:0}
+.prog-fill{height:100%;background:linear-gradient(90deg,#C4B5FD,#fff);border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1);width:0%}
+
+.msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px}
+.msgs::-webkit-scrollbar{width:3px}
+.msgs::-webkit-scrollbar-thumb{background:var(--pm);border-radius:99px}
+
+/* Message bubbles */
+.brow{display:flex;align-items:flex-end;gap:7px;animation:slideIn .28s cubic-bezier(.22,1,.36,1) both}
+.brow.usr{flex-direction:row-reverse}
+.bav{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.bbl{max-width:80%;padding:11px 14px;font-size:14px;line-height:1.75;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.bbl.ai{background:#fff;color:var(--t1);border-radius:4px 17px 17px 17px;border:1px solid #F0EAFE}
+.bbl.usr{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;border-radius:17px 4px 17px 17px;box-shadow:0 4px 14px rgba(109,40,217,.28)}
+
+/* Comment bubble — lighter */
+.bbl.comment{background:linear-gradient(135deg,#F5F3FF,#EDE9FE);color:var(--pd);border-radius:4px 17px 17px 17px;border:1px solid var(--pb);font-style:italic;font-size:13px}
+
+/* Typing */
+.typing-row{display:flex;align-items:flex-end;gap:7px}
+.typing-bbl{background:#fff;padding:14px 17px;border-radius:4px 17px 17px 17px;display:flex;align-items:center;gap:3px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #F0EAFE}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--pm);animation:dot 1.2s infinite}
+.tdot:nth-child(2){animation-delay:.2s}.tdot:nth-child(3){animation-delay:.4s}
+
+/* Question card */
+.q-card{background:#fff;border:1.5px solid var(--pb);border-radius:18px;padding:16px 16px 14px;margin:4px 0 6px;box-shadow:0 4px 18px rgba(124,58,237,.10);animation:pop .4s cubic-bezier(.22,1,.36,1) both}
+.q-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--pd);background:var(--pp);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.q-text{font-size:14px;font-weight:700;color:var(--t1);line-height:1.6;margin-bottom:12px}
+.q-options{display:flex;flex-direction:column;gap:7px}
+.q-opt{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1.5px solid var(--bd);border-radius:11px;cursor:pointer;transition:all .2s;background:#FAFAFA;font-size:13px;color:var(--t2);font-weight:500;text-align:right}
+.q-opt:hover{border-color:var(--pm);background:var(--pp);color:var(--pd)}
+.q-opt.sel{border-color:var(--p);background:linear-gradient(135deg,#EDE9FE,#DDD6FE);color:var(--pd);font-weight:700}
+.q-opt.sel::before{content:'✓';color:var(--p);font-weight:900;margin-left:auto;flex-shrink:0}
+.q-opt-ic{font-size:18px;flex-shrink:0}
+
+/* Open input inside q-card */
+.q-open{width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:11px;font-size:13px;color:var(--t1);background:#FAFAFA;outline:none;direction:rtl;resize:none;transition:border .2s,box-shadow .2s;font-family:inherit;line-height:1.6}
+.q-open:focus{border-color:var(--pm);box-shadow:0 0 0 3px rgba(124,58,237,.10)}
+.q-open::placeholder{color:var(--t3)}
+
+.btn-confirm{width:100%;padding:11px;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;margin-top:10px;box-shadow:0 4px 14px rgba(109,40,217,.30);transition:transform .15s,filter .15s}
+.btn-confirm:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn-confirm:disabled{background:var(--bd);color:var(--t3);box-shadow:none;cursor:not-allowed}
+
+/* Section divider */
+.sec-divider{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:11px;font-weight:700;color:var(--pm)}
+.sec-divider::before,.sec-divider::after{content:'';flex:1;height:1px;background:var(--pb)}
+
+/* Chat input (for open questions where applicable) */
+.cin-area{padding:10px 14px;background:#fff;border-top:1.5px solid var(--pb);display:flex;gap:8px;flex-shrink:0}
+.cin-wrap{flex:1;display:flex;align-items:center;padding:10px 14px;border:2px solid var(--pb);border-radius:13px;background:var(--pp)}
+#cinput{flex:1;border:none;background:transparent;font-size:14px;color:var(--t1);outline:none;direction:rtl}
+#cinput::placeholder{color:var(--t3)}
+.csend{width:44px;height:44px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;font-size:17px;flex-shrink:0;box-shadow:0 3px 10px rgba(109,40,217,.28);transition:all .2s}
+.csend:disabled{background:var(--bd);color:var(--t3);cursor:not-allowed;box-shadow:none}
+
+/* ══════════════════════
+   DONE SCREEN
+══════════════════════ */
+.done-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center;position:relative;overflow:hidden}
+.conf-box{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cpk{position:absolute;top:-10px;animation:confetti 2.2s ease-in both}
+.done-star{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#6D28D9);display:flex;align-items:center;justify-content:center;font-size:46px;margin-bottom:20px;box-shadow:0 14px 44px rgba(109,40,217,.40);animation:heartbeat 1.6s ease-in-out infinite;position:relative;z-index:1}
+.done-title{font-size:27px;font-weight:900;color:var(--pd);margin-bottom:10px;position:relative;z-index:1}
+.done-sub{font-size:14px;color:var(--t2);line-height:1.9;max-width:360px;margin-bottom:22px;position:relative;z-index:1}
+.done-card{background:#fff;border-radius:18px;border:1.5px solid var(--pb);padding:18px 20px;width:100%;max-width:420px;margin-bottom:18px;box-shadow:0 6px 26px rgba(124,58,237,.10);position:relative;z-index:1;animation:pop .5s cubic-bezier(.22,1,.36,1) both;animation-delay:.1s}
+.done-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F3F4F6}
+.done-row:last-child{border-bottom:none}
+.done-row-ic{font-size:22px;width:34px;text-align:center;flex-shrink:0}
+.done-row-txt{font-size:13px;color:var(--t2);line-height:1.6;text-align:right}
+.done-row-txt strong{color:var(--t1);font-weight:800}
+.done-vision{font-size:12px;color:#4C1D95;line-height:1.85;background:linear-gradient(135deg,var(--pp),var(--pl));border:1px solid var(--pb);border-radius:13px;padding:13px 16px;max-width:420px;width:100%;margin-bottom:20px;position:relative;z-index:1}
+.btn-again{width:100%;max-width:420px;padding:15px;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(109,40,217,.36);margin-bottom:20px;position:relative;z-index:1}
+.done-foot{font-size:11px;color:var(--t3);line-height:1.8;position:relative;z-index:1}
+.done-foot strong{color:var(--t1)}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- ══ LANDING ══ -->
+<div id="sc-land" class="sc on">
+<div class="wrap">
+
+  <div class="hero fu">
+    <div class="hero-bg">
+      <div class="hero-logo">
+        <div class="logo-ic">🧭</div>
+        <div>
+          <div class="hero-en">STUDENT GUIDANCE SYSTEM</div>
+          <h1 class="hero-h1">أَثَر</h1>
+        </div>
+      </div>
+      <div class="hero-desc">
+        يسعدنا وجودك هنا ✨<br>
+        هذا النظام رفيقك في رحلة فهم نفسك — كل سؤال فيه هدف، وكل إجابة صادقة تبني خطوة نحو الأفضل.
+      </div>
+    </div>
+    <div class="hero-pills">
+      <div class="pill p-a"><span class="fl" style="display:inline-block">👁️</span> الوعي السلوكي</div>
+      <div class="pill p-b"><span class="bn" style="display:inline-block">⚙️</span> الضبط الذاتي</div>
+      <div class="pill p-c"><span class="wg" style="display:inline-block">📊</span> قياس الأثر</div>
+    </div>
+  </div>
+
+  <!-- Info strip -->
+  <div class="info-strip fu d1">
+    <div class="info-box">
+      <div class="info-ic">❓</div>
+      <div class="info-val">25</div>
+      <div class="info-lbl">سؤالاً</div>
+    </div>
+    <div class="info-box">
+      <div class="info-ic">⏱️</div>
+      <div class="info-val">10–12</div>
+      <div class="info-lbl">دقيقة</div>
+    </div>
+    <div class="info-box">
+      <div class="info-ic">🔒</div>
+      <div class="info-val">سري</div>
+      <div class="info-lbl">للموجهة فقط</div>
+    </div>
+  </div>
+
+  <!-- Name -->
+  <div class="name-card fu d2">
+    <div class="name-hdr">
+      <div class="name-ic">🧑‍🎓</div>
+      <div><div class="name-ttl">تفضّل، عرّفني بنفسك 😊</div><div class="name-sub">اكتب اسمك وسنبدأ معك فوراً</div></div>
+    </div>
+    <div class="inp-wrap">
+      <span style="font-size:17px">👤</span>
+      <input type="text" id="iName" placeholder="اسمك الكريم..." autocomplete="off"/>
+    </div>
+    <div id="greet" class="greet hide">
+      <span style="font-size:20px">👋</span>
+      <div>
+        <div class="greet-name" id="greetName"></div>
+        <div class="greet-sub">جاهز — اضغط ابدأ وانطلق</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-go fu d3" id="bStart" disabled>✨ ابدأ الجلسة — 25 سؤالاً</button>
+
+  <div class="land-foot fu d4">
+    <div class="lf-lbl">الإشراف</div>
+    <div class="lf-role">الموجهة الطلابية</div>
+    <div class="lf-name">إيمان عبد العزيز الردادي</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ CHAT ══ -->
+<div id="sc-chat" class="sc">
+  <div class="chat-hdr">
+    <div class="hdr-ic" id="hdrIc">🧭</div>
+    <div class="hdr-info">
+      <div class="hdr-ttl" id="hdrTtl">نظام أَثَر</div>
+      <div class="hdr-sub" id="hdrStu"></div>
+    </div>
+    <div class="hdr-progress-text">
+      <div class="hdr-q-num" id="qNum">1</div>
+      <div class="hdr-q-lbl">من 25</div>
+    </div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="pFill"></div></div>
+  <div id="msgs" class="msgs"></div>
+  <div class="cin-area" id="cinArea" style="display:none">
+    <div class="cin-wrap"><input type="text" id="cinput" placeholder="اكتب هنا..."/></div>
+    <button id="csend" class="csend" disabled>←</button>
+  </div>
+</div>
+
+<!-- ══ DONE ══ -->
+<div id="sc-done" class="sc">
+  <div class="done-wrap">
+    <div class="conf-box" id="confBox"></div>
+    <div class="done-star fu">🌟</div>
+    <div class="done-title fu d1" id="doneTitle">أحسنت!</div>
+    <div class="done-sub fu d2">شكراً لصدقك وتفاعلك الرائع.<br>إجاباتك ستساعد موجهتك على دعمك بشكل أفضل.<br>استمر في هذا التفاعل الإيجابي 💪</div>
+    <div class="done-card fu d2">
+      <div class="done-row"><div class="done-row-ic">✅</div><div class="done-row-txt"><strong>اكتملت جلستك بنجاح</strong> — تم حفظ جميع إجاباتك</div></div>
+      <div class="done-row"><div class="done-row-ic">📋</div><div class="done-row-txt">ستراجع الموجهة إيمان الردادي نتائجك وتتواصل معك قريباً</div></div>
+      <div class="done-row"><div class="done-row-ic">🔒</div><div class="done-row-txt">إجاباتك <strong>سرية تماماً</strong> — لا يطلع عليها إلا الموجهة الطلابية فقط</div></div>
+    </div>
+    <div class="done-vision fu d3">🇸🇦 انسجاماً مع رؤية المملكة 2030 في بناء جيل واعٍ ومسؤول، مشاركتك تُسهم في تعزيز السلوك الإيجابي داخل بيئتك المدرسية.</div>
+    <button class="btn-again fu d3" id="bAgain">🔄 بدء جلسة جديدة</button>
+    <div class="done-foot fu d4"><strong>الموجهة الطلابية</strong><br>إيمان عبد العزيز الردادي</div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   GOOGLE FORMS CONFIG
+══════════════════════════════════ */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdf-P5FjxxHHOSP7KC7uQcjGvdkUOZhP_1B747R6sQHRLwd1Q/formResponse";
+const E={studentName:"entry.33593307",sessionDate:"entry.540045223",agentType:"entry.891465232",awareness:"entry.957526605",selfEfficacy:"entry.136077773",selfControl:"entry.206816316",motivation:"entry.1917966922",impactStability:"entry.1646265294",notes:"entry.2021394837"};
+
+/* ══════════════════════════════════
+   25 QUESTIONS — علمية ومبنية على النظريات
+   10 وعي (Bandura) | 9 ضبط (Skinner+PBIS) | 6 أثر (Kirkpatrick)
+══════════════════════════════════ */
+const QS = [
+  // ── وكيل الوعي السلوكي (Bandura 1977) — 10 أسئلة ──
+  {
+    sec:"awareness", secLabel:"الوعي السلوكي", icon:"👁️",
+    q:"عندما تُخطئ في شيء داخل الفصل، كيف تعرف أنك أخطأت؟",
+    type:"choice",
+    opts:[
+      {ic:"🙋",t:"ألاحظ بنفسي مباشرة"},
+      {ic:"👥",t:"ينبّهني المعلم أو زميل"},
+      {ic:"📝",t:"أعرف فقط لما تأتي الدرجة أو النتيجة"},
+      {ic:"🤷",t:"أحياناً لا أعرف أصلاً"}
+    ],
+    comments:{
+      0:"جميل 💜 — هذا يعني لديك وعي ذاتي قوي بسلوكك.",
+      1:"طبيعي جداً — التغذية الراجعة من الآخرين مهمة ومفيدة.",
+      2:"هذا يحدث مع كثيرين — الوعي يتطور مع الوقت.",
+      3:"صدقك يساعدنا نفهمك أكثر 🙏"
+    }
+  },
+  {
+    sec:"awareness",
+    q:"اذكر شيئاً واحداً تعتقد أنك تُجيده فعلاً داخل المدرسة.",
+    type:"open",
+    placeholder:"اكتب بكل صراحة — لا إجابة خاطئة هنا...",
+    comment:"رائع — معرفة نقاط القوة خطوة مهمة في فهم النفس ✨"
+  },
+  {
+    sec:"awareness",
+    q:"حين تنجح في مهمة أو واجب، ماذا تقول لنفسك عادةً؟",
+    type:"choice",
+    opts:[
+      {ic:"💪",t:"\"كنت أعرف إني قادر\""},
+      {ic:"😊",t:"\"الحمد لله، المرة هذي زينة\""},
+      {ic:"😐",t:"\"ما توقعت هذا\""},
+      {ic:"😟",t:"\"بالصدفة نجحت، المرة الجاية ما أعرف\""}
+    ],
+    comments:{
+      0:"هذا ما يسميه Bandura 'الكفاءة الذاتية العالية' — ممتاز 🌟",
+      1:"جيد! الرضا بالنجاح يشجع على الاستمرار.",
+      2:"لا بأس — المهم أنك تحاول دائماً.",
+      3:"سنعمل معاً على تعزيز ثقتك بنفسك أكثر 💜"
+    }
+  },
+  {
+    sec:"awareness",
+    q:"في الأسبوع الماضي، هل لاحظت تصرفاً من نفسك جعلك تفكر لاحقاً 'كان يجب أن أتصرف بشكل مختلف'؟",
+    type:"choice",
+    opts:[
+      {ic:"✅",t:"نعم، لاحظت ذلك أكثر من مرة"},
+      {ic:"🔄",t:"مرة واحدة تقريباً"},
+      {ic:"🤔",t:"لم أفكر في ذلك"},
+      {ic:"😌",t:"لا، كانت تصرفاتي مناسبة"}
+    ],
+    comments:{
+      0:"هذا وعي ذاتي حقيقي — الملاحظة الذاتية المنتظمة علامة نضج 👏",
+      1:"جيد! حتى التأمل البسيط يبني الوعي تدريجياً.",
+      2:"لا بأس — سنساعدك تطور هذه المهارة.",
+      3:"ممتاز! هذا يعكس ثقة بالنفس وإدراكاً للسلوك."
+    }
+  },
+  {
+    sec:"awareness",
+    q:"كيف تصف نفسك أمام الآخرين في المدرسة؟",
+    type:"choice",
+    opts:[
+      {ic:"😊",t:"هادئ ومنضبط في الغالب"},
+      {ic:"🗣️",t:"اجتماعي وأحب التفاعل"},
+      {ic:"🎭",t:"يتغير حسب الموقف"},
+      {ic:"🚀",t:"نشيط لكن أحياناً أتجاوز الحدود"}
+    ],
+    comments:{
+      0:"الهدوء والانضباط قيمة، والوعي بها يساعد على الحفاظ عليها.",
+      1:"روح الاجتماعية جميلة — المهم التوازن مع متطلبات الدراسة.",
+      2:"القدرة على التكيف مهارة، لكن الثبات أكثر راحة للنفس.",
+      3:"الطاقة نعمة — مع القليل من الضبط تصبح قوة حقيقية ⚡"
+    }
+  },
+  {
+    sec:"awareness",
+    q:"هل تعتقد أن ردود أفعالك في المدرسة تختلف عن شخصيتك الحقيقية؟",
+    type:"choice",
+    opts:[
+      {ic:"🙅",t:"لا، أنا نفس الشخص دائماً"},
+      {ic:"😅",t:"أحياناً أتصرف بشكل لا يعبّر عني"},
+      {ic:"🎭",t:"كثيراً — أشعر أني أمثّل أحياناً"},
+      {ic:"🤷",t:"لم أفكر في هذا من قبل"}
+    ],
+    comments:{
+      0:"التناسق بين الداخل والخارج علامة صحة نفسية جيدة 💜",
+      1:"الوعي بهذا الفرق هو أول خطوة لتغييره.",
+      2:"هذا شعور يختبره كثيرون — لست وحدك في ذلك.",
+      3:"سؤال يستحق التأمل — خذ وقتك في التفكير فيه."
+    }
+  },
+  {
+    sec:"awareness",
+    q:"ما الذي يُشعرك بالفخر داخل المدرسة؟",
+    type:"open",
+    placeholder:"شارك شيئاً تعتز به عن نفسك...",
+    comment:"هذا الإحساس بالفخر هو وقود الكفاءة الذاتية — احتفظ به 🌟"
+  },
+  {
+    sec:"awareness",
+    q:"عندما تخفق في اختبار أو مهمة، ما أول شيء يخطر ببالك؟",
+    type:"choice",
+    opts:[
+      {ic:"💪",t:"\"سأحاول أكثر المرة القادمة\""},
+      {ic:"😤",t:"\"الاختبار كان صعباً أو غير عادل\""},
+      {ic:"😔",t:"\"أنا لست ذكياً كفاية\""},
+      {ic:"😶",t:"\"ما أبالي كثيراً\""}
+    ],
+    comments:{
+      0:"عقلية النمو هذه تميّزك — استمر على هذا المسار 🚀",
+      1:"من الطبيعي البحث عن تفسير، المهم ألا يوقف التطور.",
+      2:"هذا الصوت الداخلي غير دقيق — قدراتك أكبر مما تظن 💜",
+      3:"أحياناً الحماية من الألم تجعلنا نتجاهل، لكن الاهتمام يصنع الفرق."
+    }
+  },
+  {
+    sec:"awareness",
+    q:"هل تنتبه لتأثير سلوكك على الآخرين من حولك؟",
+    type:"choice",
+    opts:[
+      {ic:"👀",t:"نعم، دائماً ألاحظ ردود أفعالهم"},
+      {ic:"🔄",t:"أحياناً، حسب الموقف"},
+      {ic:"🎯",t:"مركّز على نفسي في الغالب"},
+      {ic:"😕",t:"لا أفكر في ذلك كثيراً"}
+    ],
+    comments:{
+      0:"الوعي الاجتماعي هذا يجعلك شخصاً مؤثراً ومحبوباً 💜",
+      1:"هذا التوازن صحي — الاهتمام بالآخرين ينمّي التعاطف.",
+      2:"التركيز على النفس ضروري، لكن إضافة بُعد الآخرين يُثري التجربة.",
+      3:"تطوير هذا الجانب سيفتح لك آفاقاً جديدة في علاقاتك."
+    }
+  },
+  {
+    sec:"awareness",
+    q:"لو سألنا معلمك عنك الآن، ما الكلمة التي تتوقع أنه سيصفك بها؟",
+    type:"open",
+    placeholder:"اكتب الكلمة أو العبارة التي تتوقعها...",
+    comment:"مثير للتفكير — الفجوة بين كيف نرى أنفسنا وكيف يرانا الآخرون مهمة جداً 🤔"
+  },
+
+  // ── وكيل الضبط الذاتي (Skinner + PBIS) — 9 أسئلة ──
+  {
+    sec:"selfcontrol", secLabel:"الضبط الذاتي", icon:"⚙️",
+    q:"إذا أزعجك زميل أثناء الحصة، ما أول تصرف تفعله؟",
+    type:"choice",
+    opts:[
+      {ic:"🤫",t:"أتجاهله وأكمل تركيزي"},
+      {ic:"🗣️",t:"أقول له بهدوء أن يتوقف"},
+      {ic:"😤",t:"أرد بنفس الطريقة"},
+      {ic:"✋",t:"أخبر المعلم مباشرة"}
+    ],
+    comments:{
+      0:"رائع — هذا ما يسميه علماء السلوك 'الكف السلوكي' وهو مهارة متقدمة 💜",
+      1:"ممتاز — الحوار الهادئ حل ناضج وفعّال.",
+      2:"ردّ الفعل المماثل طبيعي، لكن التوقف قبل الرد يصنع فرقاً كبيراً.",
+      3:"طلب المساعدة في الوقت المناسب قرار حكيم ✅"
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"هل تستطيع الانتظار حتى يسمح لك المعلم بالكلام حتى لو عندك إجابة مهمة؟",
+    type:"choice",
+    opts:[
+      {ic:"✅",t:"دائماً أنتظر"},
+      {ic:"🔄",t:"أغلب الأوقات"},
+      {ic:"😅",t:"أحياناً أتكلم مباشرة"},
+      {ic:"❌",t:"صعب عليّ الانتظار"}
+    ],
+    comments:{
+      0:"هذا النوع من الضبط أساس النجاح في أي بيئة 🌟",
+      1:"جيد جداً — الاستمرار في التطبيق يجعلها عادة تلقائية.",
+      2:"الاندفاع أحياناً يعكس الحماس — مع الوعي به يمكن ضبطه.",
+      3:"هذا مجال نستطيع العمل عليه معاً — وقابل للتحسن جداً 💪"
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"ما الذي يجعلك تلتزم بقواعد الفصل؟",
+    type:"choice",
+    opts:[
+      {ic:"🧠",t:"أفهم أهميتها وأقتنع بها"},
+      {ic:"😟",t:"خوفاً من العقاب"},
+      {ic:"👥",t:"لأن الجميع يلتزم"},
+      {ic:"🏆",t:"للحصول على مدح أو مكافأة"}
+    ],
+    comments:{
+      0:"الالتزام المبني على القناعة هو الأقوى والأديم — ممتاز 💜",
+      1:"الخوف دافع مؤقت — سنعمل على تطوير دوافع أقوى وأعمق.",
+      2:"التأثر بالمجموعة طبيعي، المهم أن تطور قناعتك الخاصة تدريجياً.",
+      3:"المكافآت الخارجية جيدة للبداية — هدفنا نحوّلها لقناعة داخلية 🎯"
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"عندما تكون غاضباً في المدرسة، كم من الوقت تحتاج عادةً لتهدأ؟",
+    type:"choice",
+    opts:[
+      {ic:"⚡",t:"دقائق قليلة — أتعافى بسرعة"},
+      {ic:"⏰",t:"نصف ساعة تقريباً"},
+      {ic:"🌙",t:"أحتاج بقية اليوم"},
+      {ic:"🔥",t:"يظل معي أيام"}
+    ],
+    comments:{
+      0:"قدرة التعافي السريع من الغضب مهارة نفسية قيّمة جداً 💪",
+      1:"هذا معقول — المهم أن تعود لتوازنك في النهاية.",
+      2:"الأيام الصعبة موجودة، ما يهم هو كيف نتعامل معها.",
+      3:"هذا الاستمرار في الغضب مرهق — يستحق أن نتحدث عنه أكثر 💜"
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"هل تستطيع إكمال واجب أو مهمة حتى لو كانت مملة؟",
+    type:"choice",
+    opts:[
+      {ic:"💪",t:"نعم، أكمل بغض النظر"},
+      {ic:"🔄",t:"أحاول لكن أحياناً أتوقف وأكمل لاحقاً"},
+      {ic:"📵",t:"أحتاج لإزالة كل المشتتات أولاً"},
+      {ic:"😩",t:"صعب جداً، غالباً أتوقف"}
+    ],
+    comments:{
+      0:"هذا ما يسميه الباحثون 'إرجاء الإشباع' — مهارة تنبئ بالنجاح المستقبلي 🌟",
+      1:"التنظيم على مراحل استراتيجية ذكية — استمر.",
+      2:"معرفة ما يشتتك خطوة أولى ممتازة لإدارة التركيز.",
+      3:"هذا مجال يمكن تطويره بخطوات بسيطة — لست وحدك فيه 💜"
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"إذا عرضت عليك مكافأة صغيرة الآن أو مكافأة كبيرة بعد أسبوع، ماذا تختار؟",
+    type:"choice",
+    opts:[
+      {ic:"🎁",t:"المكافأة الكبيرة — أستطيع الانتظار"},
+      {ic:"⚖️",t:"يعتمد على نوع المكافأة"},
+      {ic:"🤔",t:"الصغيرة الآن — لا أحب الانتظار"},
+      {ic:"❓",t:"لم أفكر في هذا من قبل"}
+    ],
+    comments:{
+      0:"هذا ما أثبتت الدراسات أنه مؤشر قوي على النجاح — ممتاز 💜",
+      1:"التفكير التقييمي هذا يعكس ذكاءً عاطفياً.",
+      2:"تفضيل اللحظة الحاضرة طبيعي — يمكن تطوير مهارة الانتظار.",
+      3:"سؤال مثير — يستحق التأمل فيه 🤔"
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"كيف تتعامل مع قواعد المدرسة التي لا تحبها؟",
+    type:"choice",
+    opts:[
+      {ic:"✅",t:"ألتزم بها حتى لو لا أحبها"},
+      {ic:"🗣️",t:"أعبّر عن رأيي بالطريقة المناسبة"},
+      {ic:"👀",t:"أتجاهلها إذا لم يكن أحد ينظر"},
+      {ic:"😤",t:"أشكو منها كثيراً"}
+    ],
+    comments:{
+      0:"الالتزام مع عدم القناعة يعكس نضجاً سلوكياً حقيقياً 💜",
+      1:"التعبير السليم عن الرأي مهارة ديموقراطية مهمة جداً ✅",
+      2:"الانتباه هنا: السلوك الثابت سواء رأينا أم لا يبني الشخصية.",
+      3:"التعبير عن الرأي صحي — القناة المناسبة تصنع الفرق."
+    }
+  },
+  {
+    sec:"selfcontrol",
+    q:"اصف موقفاً تحكّمت فيه بنفسك رغم أنك أردت أن تتصرف بشكل مختلف.",
+    type:"open",
+    placeholder:"شارك تجربة حقيقية — لا داعي للتفاصيل الكاملة...",
+    comment:"هذا النوع من الضبط الذاتي يستحق الإشادة الحقيقية 🏆"
+  },
+  {
+    sec:"selfcontrol",
+    q:"هل تعتقد أن سلوكك يؤثر على جو الفصل الدراسي؟",
+    type:"choice",
+    opts:[
+      {ic:"💯",t:"نعم، بشكل واضح"},
+      {ic:"🔄",t:"أحياناً، حسب يومي"},
+      {ic:"🤷",t:"أنا شخص واحد من كثيرين"},
+      {ic:"❓",t:"لم أفكر في هذا"}
+    ],
+    comments:{
+      0:"هذا الوعي بالتأثير الاجتماعي يجعلك قائداً طبيعياً 💜",
+      1:"التقلب طبيعي — الوعي به يساعد على الاتساق.",
+      2:"كل شخص مؤثر — حتى الهدوء له أثر على المجموعة.",
+      3:"ستُفاجأ لو فكرت في ذلك — تأثيرك أكبر مما تتخيل 🌟"
+    }
+  },
+
+  // ── وكيل قياس الأثر (Kirkpatrick) — 6 أسئلة ──
+  {
+    sec:"impact", secLabel:"قياس الأثر", icon:"📊",
+    q:"هل لاحظت تغيراً في أي من تصرفاتك خلال الفترة الأخيرة؟",
+    type:"choice",
+    opts:[
+      {ic:"📈",t:"نعم، تغيّرت بشكل واضح"},
+      {ic:"🔄",t:"تغيّر بسيط"},
+      {ic:"➡️",t:"لا تغيير ملحوظ"},
+      {ic:"📉",t:"ربما للأسوأ أحياناً"}
+    ],
+    comments:{
+      0:"هذا الوعي بالتغيير الإيجابي هو أهم مؤشر للنمو الحقيقي 🌱",
+      1:"حتى التغيير الصغير يُبنى عليه — المسار الصحيح هو ما يهم.",
+      2:"عدم الملاحظة لا يعني عدم التغيير — أحياناً نحتاج من يرانا من الخارج.",
+      3:"الصدق هذا شجاع — معرفة الوضع الحقيقي هي نقطة البداية 💜"
+    }
+  },
+  {
+    sec:"impact",
+    q:"من لاحظ تغيراً إيجابياً فيك من المحيطين بك؟",
+    type:"choice",
+    opts:[
+      {ic:"👨‍👩‍👦",t:"عائلتي"},
+      {ic:"👨‍🏫",t:"معلمون في المدرسة"},
+      {ic:"👥",t:"أصدقائي"},
+      {ic:"🤷",t:"لا أحد أشار لذلك"}
+    ],
+    comments:{
+      0:"التغيير الذي يراه الأهل له قيمة خاصة — يعكس عمقاً حقيقياً 💜",
+      1:"ملاحظة المعلم تعني أن التغيير وصل للبيئة الرسمية — ممتاز.",
+      2:"الأصدقاء أحياناً يلاحظون قبل الجميع — علامة جيدة.",
+      3:"أحياناً التغيير داخلي أولاً، والملاحظة الخارجية تأتي لاحقاً 🌱"
+    }
+  },
+  {
+    sec:"impact",
+    q:"هل التغيير الذي حدث فيك مستمر أم يتذبذب؟",
+    type:"choice",
+    opts:[
+      {ic:"🏔️",t:"مستمر وثابت"},
+      {ic:"🌊",t:"يتذبذب — أحياناً أفضل وأحياناً أتراجع"},
+      {ic:"🌱",t:"لا يزال في البداية"},
+      {ic:"❓",t:"لم أُقيّم هذا بعد"}
+    ],
+    comments:{
+      0:"الثبات في التغيير أصعب من بدايته — هذا إنجاز حقيقي 🏆",
+      1:"التذبذب طبيعي في رحلة التغيير — المهم ألا تستسلم.",
+      2:"كل رحلة تبدأ بخطوة — استمر وستتضح النتائج تدريجياً.",
+      3:"التقييم الدوري للنفس عادة صحية — ابدأ من الآن 💜"
+    }
+  },
+  {
+    sec:"impact",
+    q:"ما الشيء الذي تفخر بتغييره في نفسك مؤخراً؟",
+    type:"open",
+    placeholder:"حتى لو كان صغيراً — كل تغيير إيجابي يستحق الفخر...",
+    comment:"هذا النوع من الوعي بالنمو الشخصي هو أعمق أهداف التوجيه 🌟"
+  },
+  {
+    sec:"impact",
+    q:"هل تعتقد أن ما تعلمته عن نفسك يؤثر على قراراتك اليومية؟",
+    type:"choice",
+    opts:[
+      {ic:"💯",t:"نعم، أفكر قبل أن أتصرف أكثر من قبل"},
+      {ic:"🔄",t:"أحياناً"},
+      {ic:"🤷",t:"لم أربط بينهما"},
+      {ic:"❓",t:"لا أعرف كيف أُجيب"}
+    ],
+    comments:{
+      0:"التأمل قبل الفعل هو جوهر النضج العاطفي — رائع 💜",
+      1:"هذا الربط 'أحياناً' يتطور بالممارسة — استمر.",
+      2:"هذا السؤال نفسه قد يكون نقطة تحوّل في تفكيرك 🌱",
+      3:"سؤالك الصادق أحياناً يكون إجابة في حد ذاته."
+    }
+  },
+  {
+    sec:"impact",
+    q:"إذا أردت أن تُحسّن شيئاً واحداً في نفسك خلال الشهر القادم، ماذا ستختار؟",
+    type:"open",
+    placeholder:"كن صادقاً مع نفسك — هذه الإجابة لمساعدتك أنت...",
+    comment:"شكراً على هذه الإجابة الصادقة 💜 — هذا بالضبط ما سنعمل عليه معاً."
+  }
+];
+
+/* ══════════════════════════════════
+   STATE
+══════════════════════════════════ */
+const S = {
+  name:"", qIdx:0, answers:[], done:false,
+  scores:{ awareness:[], selfcontrol:[], impact:[] }
+};
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".sc").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0)}
+
+/* ══════════════════════════════════
+   CLAUDE API
+══════════════════════════════════ */
+async function callClaude(prompt){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-20250514",max_tokens:120,
+      system:`أنت وكيل توجيه طلابي في نظام أَثَر. اسم الطالب: ${S.name}.
+مهمتك: تعليق دافئ ومشجع بجملة أو جملتين على إجابة الطالب.
+قواعد: لا تحكم، لا تنصح، لا تحلل بصوت عالٍ، كن إنسانياً ودافئاً فقط.`,
+      messages:[{role:"user",content:prompt}]
+    })
+  });
+  const d=await r.json();
+  return d.content?.map(b=>b.text||"").join("")||""
+}
+
+/* ══════════════════════════════════
+   GOOGLE FORMS SUBMIT
+══════════════════════════════════ */
+async function submitForms(){
+  try{
+    const sc=S.scores;
+    const p=new URLSearchParams();
+    p.set(E.studentName,S.name);
+    p.set(E.sessionDate,new Date().toLocaleDateString("ar-SA"));
+    p.set(E.agentType,"الثلاثة وكلاء — 25 سؤالاً");
+    // Summarize awareness
+    const awAns=sc.awareness.filter(Boolean);
+    p.set(E.awareness,awAns.length?"وعي: "+awAns.slice(0,3).join(" | "):"—");
+    p.set(E.selfEfficacy, sc.awareness.length>=3?sc.awareness[2]:"—");
+    // Summarize selfcontrol
+    const scAns=sc.selfcontrol.filter(Boolean);
+    p.set(E.selfControl,scAns.length?"ضبط: "+scAns.slice(0,3).join(" | "):"—");
+    // Summarize impact
+    const imAns=sc.impact.filter(Boolean);
+    p.set(E.motivation, imAns.length?imAns[0]:"—");
+    p.set(E.impactStability,imAns.length>=2?imAns[1]:"—");
+    // Open answers as notes
+    const opens=S.answers.filter(a=>a.type==="open").map(a=>`${a.qShort}: ${a.answer}`).join(" || ");
+    p.set(E.notes,opens.slice(0,500)||"—");
+    await fetch(`${FORM_URL}?${p.toString()}`,{method:"POST",mode:"no-cors"});
+  }catch(e){console.error(e)}
+}
+
+/* ══════════════════════════════════
+   LANDING LOGIC
+══════════════════════════════════ */
+$("iName").oninput=function(){
+  const v=this.value.trim();
+  if(v){$("greetName").textContent=`أهلاً وسهلاً ${v}! 🌟`;$("greet").classList.remove("hide")}
+  else $("greet").classList.add("hide");
+  $("bStart").disabled=!v;
+};
+$("bStart").onclick=()=>{
+  S.name=$("iName").value.trim();
+  S.qIdx=0;S.answers=[];S.done=false;
+  S.scores={awareness:[],selfcontrol:[],impact:[]};
+  $("hdrStu").textContent=`${S.name} — نظام أَثَر`;
+  $("msgs").innerHTML="";
+  show("sc-chat");
+  setTimeout(()=>startConversation(),200);
+};
+
+/* ══════════════════════════════════
+   CHAT LOGIC
+══════════════════════════════════ */
+function scrollB(){const m=$("msgs");m.scrollTop=m.scrollHeight}
+
+function addBubble(role,text,cls=""){
+  if(!text.trim())return;
+  const row=document.createElement("div");
+  row.className=`brow${role==="user"?" usr":""}`;
+  const av=document.createElement("div");av.className="bav";
+  if(role==="ai"){
+    av.textContent="🧭";
+    av.style.background="linear-gradient(135deg,#8B5CF6,#6D28D9)";
+    av.style.boxShadow="0 3px 10px rgba(109,40,217,.28)";
+  } else {
+    av.textContent="🧑‍🎓";
+    av.style.background="linear-gradient(135deg,#F59E0B,#D97706)";
+  }
+  const bl=document.createElement("div");
+  bl.className=`bbl ${role==="ai"?(cls||"ai"):"usr"}`;
+  bl.textContent=text;
+  row.appendChild(av);row.appendChild(bl);
+  $("msgs").appendChild(row);scrollB();
+}
+
+function showTyping(){
+  const row=document.createElement("div");row.className="typing-row";row.id="typr";
+  const av=document.createElement("div");av.className="bav";
+  av.textContent="🧭";av.style.background="linear-gradient(135deg,#8B5CF6,#6D28D9)";
+  const bl=document.createElement("div");bl.className="typing-bbl";
+  bl.innerHTML='<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>';
+  row.appendChild(av);row.appendChild(bl);$("msgs").appendChild(row);scrollB();
+}
+function hideTyping(){const t=$("typr");if(t)t.remove()}
+
+function setProgress(idx){
+  const pct=Math.round((idx/QS.length)*100);
+  $("pFill").style.width=`${pct}%`;
+  $("qNum").textContent=Math.min(idx+1,QS.length);
+}
+
+async function startConversation(){
+  // Opening message
+  showTyping();
+  await delay(900);
+  hideTyping();
+  addBubble("ai",`أهلاً ${S.name}! 😊 أنا وكيل أَثَر، رفيقك في هذه الجلسة.\n\nسنمر معاً على 25 سؤالاً — بعضها اختيار وبعضها بكلامك. أجب بصدق، ولا توجد إجابة خاطئة هنا. كل ما تقوله يبقى بيني وبين موجهتك فقط 🔒`);
+  await delay(400);
+  showNextQuestion();
+}
+
+function showNextQuestion(){
+  if(S.qIdx>=QS.length){endSession();return}
+  const q=QS[S.qIdx];
+  setProgress(S.qIdx);
+
+  // Section divider
+  if(q.secLabel){
+    const prevQ=S.qIdx>0?QS[S.qIdx-1]:null;
+    if(!prevQ||prevQ.sec!==q.sec){
+      const div=document.createElement("div");
+      div.className="sec-divider";
+      div.textContent=`${q.icon} ${q.secLabel}`;
+      $("msgs").appendChild(div);scrollB();
+    }
+  }
+
+  const card=document.createElement("div");
+  card.className="q-card";
+
+  // Badge
+  const badge=document.createElement("div");
+  badge.className="q-badge";
+  const secNames={awareness:"الوعي السلوكي",selfcontrol:"الضبط الذاتي",impact:"قياس الأثر"};
+  badge.innerHTML=`${q.icon||"🔹"} ${secNames[q.sec]} — السؤال ${S.qIdx+1} من ${QS.length}`;
+  card.appendChild(badge);
+
+  // Question text
+  const qtxt=document.createElement("div");
+  qtxt.className="q-text";qtxt.textContent=q.q;
+  card.appendChild(qtxt);
+
+  if(q.type==="choice"){
+    const optsWrap=document.createElement("div");optsWrap.className="q-options";
+    q.opts.forEach((opt,i)=>{
+      const btn=document.createElement("div");
+      btn.className="q-opt";
+      btn.innerHTML=`<span class="q-opt-ic">${opt.ic}</span>${opt.t}`;
+      btn.onclick=()=>{
+        optsWrap.querySelectorAll(".q-opt").forEach(b=>b.classList.remove("sel"));
+        btn.classList.add("sel");
+        confirmBtn.disabled=false;
+        card._selectedIdx=i;
+        card._selectedText=opt.t;
+      };
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+
+    const confirmBtn=document.createElement("button");
+    confirmBtn.className="btn-confirm";confirmBtn.disabled=true;
+    confirmBtn.textContent="تأكيد الإجابة ←";
+    confirmBtn.onclick=async()=>{
+      const idx=card._selectedIdx;
+      const txt=card._selectedText;
+      confirmBtn.disabled=true;
+      optsWrap.querySelectorAll(".q-opt").forEach(b=>{b.style.pointerEvents="none";b.style.opacity=b.classList.contains("sel")?"1":"0.5"});
+
+      // Show user answer
+      await delay(200);
+      addBubble("user",txt);
+
+      // Store
+      S.scores[q.sec].push(txt);
+      S.answers.push({sec:q.sec,qShort:q.q.slice(0,30),answer:txt,type:"choice"});
+
+      // Comment
+      const comment=q.comments?.[idx];
+      await delay(600);
+      showTyping();
+      await delay(800);
+      hideTyping();
+      if(comment)addBubble("ai",comment,"comment");
+
+      S.qIdx++;
+      await delay(500);
+      showNextQuestion();
+    };
+    card.appendChild(confirmBtn);
+
+  } else { // open
+    const ta=document.createElement("textarea");
+    ta.className="q-open";ta.rows=2;ta.placeholder=q.placeholder||"اكتب إجابتك هنا...";
+    card.appendChild(ta);
+
+    const confirmBtn=document.createElement("button");
+    confirmBtn.className="btn-confirm";confirmBtn.disabled=true;
+    confirmBtn.textContent="إرسال ←";
+    ta.oninput=()=>{confirmBtn.disabled=!ta.value.trim()};
+    confirmBtn.onclick=async()=>{
+      const txt=ta.value.trim();
+      confirmBtn.disabled=true;ta.disabled=true;
+      await delay(200);
+      addBubble("user",txt);
+
+      S.scores[q.sec].push(txt);
+      S.answers.push({sec:q.sec,qShort:q.q.slice(0,30),answer:txt,type:"open"});
+
+      await delay(600);
+      showTyping();
+
+      // Use fixed comment or Claude for open questions
+      let comment=q.comment||"";
+      if(!comment){
+        try{
+          comment=await callClaude(`الطالب أجاب على "${q.q}" بـ: "${txt}". علّق بجملتين دافئتين.`);
+        }catch(e){comment="شكراً على إجابتك الصادقة 💜"}
+      } else {
+        await delay(800);
+      }
+      hideTyping();
+      addBubble("ai",comment,"comment");
+
+      S.qIdx++;
+      await delay(500);
+      showNextQuestion();
+    };
+    card.appendChild(confirmBtn);
+  }
+
+  const row=document.createElement("div");
+  row.className="brow";
+  const av=document.createElement("div");av.className="bav";
+  av.textContent="🧭";av.style.background="linear-gradient(135deg,#8B5CF6,#6D28D9)";
+  av.style.boxShadow="0 3px 10px rgba(109,40,217,.28)";
+  row.appendChild(av);row.appendChild(card);
+  $("msgs").appendChild(row);scrollB();
+}
+
+function delay(ms){return new Promise(r=>setTimeout(r,ms))}
+
+async function endSession(){
+  S.done=true;
+  setProgress(QS.length);
+  await delay(300);
+  addBubble("ai",`أحسنت ${S.name}! 🌟 أجبت على جميع الأسئلة بصدق واهتمام.\n\nشكراً جزيلاً — إجاباتك في طريقها لموجهتك الآن 💜`);
+  submitForms();
+  await delay(1800);
+  $("doneTitle").textContent=`أحسنت يا ${S.name}! 🌟`;
+  launchConfetti();
+  show("sc-done");
+}
+
+function launchConfetti(){
+  const c=$("confBox");c.innerHTML="";
+  const cols=["#8B5CF6","#6D28D9","#A78BFA","#C4B5FD","#F472B6","#34D399","#FCD34D"];
+  for(let i=0;i<24;i++){
+    const p=document.createElement("div");p.className="cpk";
+    p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%cols.length]};width:${7+Math.random()*9}px;height:${7+Math.random()*9}px;border-radius:${Math.random()>.5?"50%":"3px"};animation-delay:${Math.random()*1}s;animation-duration:${1.6+Math.random()*1.6}s`;
+    c.appendChild(p);
+  }
+}
+
+$("bAgain").onclick=()=>{
+  S.name="";S.qIdx=0;S.answers=[];S.done=false;
+  $("iName").value="";$("greet").classList.add("hide");$("bStart").disabled=true;
+  show("sc-land");
+};
+</script>
+</body>
+</html>
